@@ -6,7 +6,6 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-22.04
 
     steps:
@@ -18,6 +17,11 @@ jobs:
         with:
           java-version: '17'
           distribution: 'adopt'
+
+      - name: Install test database libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libncurses5 libtinfo5
 
       - name: Build
         working-directory: ./java-springboot-final
